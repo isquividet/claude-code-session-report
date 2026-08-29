@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "session-report",
+  "version": "0.1.0",
+  "description": "One slash command, /session-report, which wraps the npm CLI `npx claude-code-session-report` and turns this project's Claude Code transcript into a Markdown work-log: files touched, commands run, tools invoked, duration. REQUIRES NODE 18+, and npx downloads the CLI from the npm registry the first time it runs. The plugin itself ships no code — it is the command and this description.",
+  "author": {
+    "name": "RJH Signal Technologies LLC",
+    "url": "https://github.com/isquividet"
+  },
+  "homepage": "https://www.npmjs.com/package/claude-code-session-report",
+  "repository": "https://github.com/isquividet/claude-code-hooks",
+  "license": "MIT",
+  "keywords": ["session", "transcript", "work-log", "report", "markdown", "slash-command"]
+}

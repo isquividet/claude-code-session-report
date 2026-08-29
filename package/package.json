@@ -1,0 +1,43 @@
+{
+  "name": "claude-code-session-report",
+  "version": "0.1.1",
+  "description": "Turn your local Claude Code session transcripts into a shareable Markdown work-log: files touched, commands run, tools invoked, duration. Zero dependencies, runs offline on your own machine.",
+  "bin": {
+    "claude-code-session-report": "bin/cli.js"
+  },
+  "main": "index.js",
+  "files": [
+    "bin/cli.js",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "session",
+    "transcript",
+    "work-log",
+    "report",
+    "markdown",
+    "audit",
+    "agent",
+    "cli",
+    "claude-code-plugin",
+    "claude-code-marketplace",
+    "plugin"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/isquividet/claude-code-hooks",
+  "bugs": {
+    "url": "https://github.com/isquividet/claude-code-hooks/issues"
+  },
+  "author": "RJH Signal Technologies LLC",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "scripts": {
+    "test": "node test/run.js"
+  }
+}
