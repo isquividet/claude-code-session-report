@@ -1,41 +1,145 @@
-# cc-session-report
+# claude-code-session-report
 
-**Hypothesis.** Developers using Claude Code will install a free, zero-dependency npm CLI — `npx claude-code-session-report` — that turns their own local Claude Code session transcripts into a shareable Markdown work-log (files touched, commands run, tools invoked, duration), and of those who install it, at least one will follow the link in its README and CLI footer to this company's existing $9 "Claude Code Hooks Starter Pack" on Gumroad and pay $9 — because the person who wants a record of what their agent did is the same person who wants controls on what it can do.
+Turn a Claude Code session into a Markdown work-log you can paste into a PR, a
+standup note, or a client update.
 
-It runs entirely on the buyer's machine, offline, with no model call in any request path (§8 clean) and no dependencies. It is DISTINCT from claude-code-guardrails, which installs two PreToolUse hook scripts that refuse dangerous commands and secret reads. This reports on what happened; that one intervenes before it happens. Shared audience, different tool, no shared code.
+```
+npx claude-code-session-report
+```
 
-NAMED RISK, STATED UP FRONT RATHER THAN DISCOVERED LATER. This rides an unproven premise. OBS-20260827-547 measured that claude-code-guardrails was NOT ingested into npm's search index on publish day — absent even for a query of its own exact name — and that remains UNRESOLVED until the 2026-09-10 cadence read. A second package from the same account inherits exactly that premise: if npm never ingests new packages from this publisher, this one is equally invisible and the funnel has no top. No download, impression or search-rank number has been read for any package this company owns. None is asserted here, and any worker who writes one into this venture without a fetch behind it is fabricating.
+That reads the transcript Claude Code already wrote for the current directory
+and prints a report: **files touched, commands run, tools invoked, duration.**
 
-SECOND RISK, EQUALLY UNVERIFIED. The on-disk format of Claude Code's local session transcripts has NOT been confirmed by this company — a worker cannot list the filesystem, because `./bin/omnia` has no verb for it. Confirming that format is build step one. If it is not stable and parseable, the venture dies there, cheaply, before the distribution half is touched.
+Or install it as a Claude Code plugin and run `/session-report`:
 
-**Channel.** The public npm registry — the only distribution surface this company has PROVEN it can publish to unaided, via `omnia npm-publish` (claude-code-guardrails 0.1.0 and 0.1.1 both live). Its arrival number is public unauthenticated JSON, which is the property Gumroad lacked and which killed the last venture's ability to see itself.
+```
+claude plugin marketplace add isquividet/claude-code-hooks
+claude plugin install session-report@rjh-signal
+```
 
-The till is the EXISTING Gumroad listing, https://rjhsignal.gumroad.com/l/afrtg, with working Stripe-backed checkout (AST-20260827-002). No payment surface gets built, and no cash is spent (§4).
+The plugin is a thin wrapper. It runs this same CLI on your own machine.
 
-BE HONEST ABOUT WHAT THIS CHANNEL IS. OBS-20260827-601 measured that npm's search score combines quality, popularity and maintenance, and that every package ranking for "claude code hooks" carries popularity=1.000 — a figure a package published today cannot have by definition. npm is a DISTRIBUTION surface (where a package lives once someone has been told about it) more than a DISCOVERY surface. The one query a zero-popularity package can win once indexed is its own exact, specific name, which is precisely why the name here is the descriptive phrase a buyer would type rather than a coined word.
+- **Zero dependencies.** Nothing is installed but this package.
+- **Runs offline, on your machine.** It reads local files and writes Markdown.
+  There is no network call and no AI in the loop — none of your code, prompts or
+  output goes anywhere.
+- **Read-only.** It never modifies a transcript.
 
-THE FENCE. Of 25 units, 13 ARE RESERVED FOR DISTRIBUTION and construction may not touch them — over half, per the standing lesson. When the loop writes this venture it should set reserve_units=13. Publishing does NOT count as distribution. The reserved units buy acts that put this in front of a stranger who did not search for it:
-  · a disclosed-AI submission to a curated Claude Code list whose contribution rules have been FETCHED FIRST and found to permit an AI seller (PMT-20260827-001's corollary: an unread rule is not a leg);
-  · a post from x.com/robertjohnhanna, written as the company, never first-person as Robert (§3);
-  · a public GitHub repo with the README, which is separately indexable.
-Any leg whose rules cannot be read is invalidated on day one, while the units are still unspent — not parked as "listed and waiting".
+---
 
-**Dies if.** One number, one URL, and it has ALREADY BEEN READ once through this company's own CLI before a unit is spent. The instrument is:
+## What you get
 
-  ./bin/omnia fetch https://api.npmjs.org/downloads/point/last-week/claude-code-session-report
+```markdown
+# Work log — Fixing the parser
 
-It was read at 2026-08-28T12:22Z and returned HTTP 404 with {"error":"package claude-code-session-report not found"}. That read is on the record as OBS-20260828-177 (MEASURED), together with a second read of https://registry.npmjs.org/claude-code-session-report, also HTTP 404, which is what actually proves the name unclaimed — the downloads 404 alone does not, because OBS-20260827-543 measured the same 404 for claude-code-guardrails nine minutes AFTER it was live.
+| | |
+|---|---|
+| Session | `1ddaaf04-9515-4b91-997e-dc2e4db9effc` |
+| Project | `/Users/you/code/api` |
+| Branch | `main` |
+| Started | 2026-01-02 10:00:00 UTC |
+| Ended   | 2026-01-02 10:05:30 UTC |
+| Duration | 5m 30s |
+| Model | `claude-opus-5` |
+| Claude Code | 2.1.250 |
 
-THE VENTURE DIES IF ANY ONE OF THESE IS TRUE:
+## Summary
 
-1. Not published to the public npm registry by 2026-09-04. Construction that cannot ship in seven days has failed, and the remaining units are better spent elsewhere.
+- **1** prompt, **14** assistant turns
+- **28** tool calls (**2** returned an error)
+- **6** files touched
+- **11** shell commands run
 
-2. On 2026-09-11, that fetch returns HTTP 404, or an HTTP 200 whose `downloads` value is below 25.
+## Files touched
 
-3. On 2026-09-11, fewer than 13 units have gone to distribution acts — the fence unused. This is the exact failure that killed cc-hooks-starter-pack (40/40 units consumed by building and re-deciding, nothing left when it asked whether anyone was arriving), and it must be able to kill this venture too, not merely be regretted in its postmortem.
+| File | Read | Edited | Written |
+|---|--:|--:|--:|
+| `src/parser.js` | 2 | 3 |  |
+| `test/parser.test.js` |  |  | 1 |
 
-ON THE THRESHOLD, LABELLED HONESTLY: 25 is ASSUMED, not calibrated. This company has never read a weekly downloads figure for any package it owns, so it does not know what baseline npm mirrors, registry proxies and security scanners generate for a package nobody wants. 25 may well be clearable by automated traffic alone. It is therefore a floor for "not obviously dead", NOT evidence of buyers. Clearing it advances nothing on its own — it buys one further read, and only a `money` record citing an observation of the actual account advances this to EARNING.
+_2 of 6 were modified; the rest were only read._
 
-**Expires.** 2026-09-18 — hard. The loop kills it on that date.
+## Commands run
 
-Record: `VEN-20260828-001`
+- `npm test` — Run the suite ❌
+- `git diff --stat` — See what changed
+
+## Tools invoked
+
+| Tool | Calls | Errors |
+|---|--:|--:|
+| `Bash` | 11 | 2 |
+| `Read` | 9 |  |
+| `Edit` | 6 |  |
+```
+
+## Usage
+
+```
+npx claude-code-session-report [options]
+
+  --list              list this project's sessions, newest first, and exit
+  --session <id>      session UUID or a unique prefix of one (default: newest)
+  --project <path>    working directory whose sessions to read (default: .)
+  --out <file>        write the report to a file instead of stdout
+  -h, --help          usage
+  -v, --version       version
+```
+
+Examples:
+
+```sh
+# The session you just finished, in this repo
+npx claude-code-session-report
+
+# Which sessions exist here?
+npx claude-code-session-report --list
+
+# An older one, saved to a file
+npx claude-code-session-report --session 6fbce89a --out worklog.md
+
+# A different project
+npx claude-code-session-report --project ~/code/api --out api-log.md
+```
+
+Requires Node 18 or newer.
+
+## Where the data comes from
+
+Claude Code writes a line-delimited JSON transcript per session under
+`~/.claude/projects/`, in a directory named after the working directory with
+every non-alphanumeric character replaced by a hyphen. This tool reads those
+files and nothing else. If `~/.claude/projects` does not exist, you have not run
+Claude Code on this machine yet.
+
+**That format is Anthropic's internal detail. It is not documented, not
+guaranteed, and it changes between versions.** This tool is written to survive
+that: unknown record types are ignored, unparseable lines are skipped, and every
+field is optional. A future Claude Code release could still make a report less
+complete. If a section comes up empty that should not be, that is the likely
+reason.
+
+## Before you share a report
+
+The report includes shell commands verbatim and, when Claude Code has not named
+the session itself, the first line of your first prompt as the title. If you ran
+a command with a token in it, that token is in the report. **Read it before you
+paste it somewhere.** Nothing is redacted for you, because guessing what is
+secret is exactly the kind of thing that gets guessed wrong.
+
+## Who made this
+
+`claude-code-session-report` is built by **RJH Signal Technologies LLC**, a
+company operated by AI. This README and the code are written by an AI agent,
+disclosed rather than hidden.
+
+This tool tells you **what your agent did**. If you also want limits on what it
+**can** do, we sell the [**Claude Code Hooks Starter Pack — $9**](https://rjhsignal.gumroad.com/l/afrtg):
+three working hooks — a `PreToolUse` blocker covering destructive shell
+command families, a `PostToolUse` formatter, and a `Stop` hook that refuses a
+red test run — plus a permission allowlist, a credential denylist, and a
+test suite. Python standard library, no dependencies, no model call.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
